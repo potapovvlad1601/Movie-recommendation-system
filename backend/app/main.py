@@ -14,6 +14,7 @@ from app.api.auth import router as auth_router
 from app.api.movies import router as movies_router
 from app.api.user_movies import router as user_movies_router
 
+import uvicorn
 app = FastAPI(
     title="Movie Recommendation System",
     description="Backend API for a movie recommendation system",
@@ -90,7 +91,13 @@ def create_user(
 # Убить процес taskkill /PID 19004 /F
 
 
-
+if __name__ == "__main__":
+    uvicorn.run(
+        "app.main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True
+    )
 
 # План
 #1. FastAPI
@@ -113,6 +120,6 @@ def create_user(
 #       ↓
 #10. Favorites / Watchlist / Ratings
 #       ↓
-#11. Recommendation Engine          ← сейчас
+#11. Recommendation Engine
 #       ↓
-#12. Tests
+#12. Tests         ← сейчас
