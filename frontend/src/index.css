@@ -77,8 +77,10 @@ a {
     align-items: center;
     gap: 8px;
 
+    border: none;
     padding: 9px 12px;
 
+    background: transparent;
     color: #d8dbe5;
     font-size: 14px;
     font-weight: 600;
@@ -98,6 +100,85 @@ a {
 .username:hover {
     background-color: #232733;
     color: #ffffff;
+}
+
+.username:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 2px;
+}
+
+.account-menu {
+    position: relative;
+}
+
+.account-library-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 10;
+    width: min(520px, calc(100vw - 32px));
+    padding: 18px;
+    border: 1px solid #343847;
+    border-radius: 12px;
+    background: #1b1e28;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+}
+
+.account-library-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.account-library-column + .account-library-column {
+    padding-left: 18px;
+    border-left: 1px solid #343847;
+}
+
+.account-library-column h2 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.account-library-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.account-library-column a {
+    display: block;
+    overflow: hidden;
+    padding: 7px 8px;
+    border-radius: 6px;
+    color: #bfc4d2;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-library-column a:hover,
+.account-library-column a:focus-visible {
+    background: #292e3c;
+    color: #ffffff;
+    outline: none;
+}
+
+.account-menu-status,
+.account-menu-empty {
+    margin: 0;
+    color: #a5a8b3;
+    font-size: 13px;
+}
+
+.account-menu-status.error {
+    color: #fca5a5;
 }
 
 .logout-button {

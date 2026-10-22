@@ -5,7 +5,14 @@ from app.api.dependencies import get_current_user
 from app.core.database import get_db
 from app.models.user import User
 from app.models.user_movie import UserMovie
-from app.schemas.user_movie import ( UserMovieListResponse, RatingUpdate, UserMovieResponse,)
+from app.services.tmdb import get_movie_titles
+
+from app.schemas.user_movie import (
+    UserMovieListResponse,
+    RatingUpdate,
+    UserMovieResponse,
+    LibraryMovieListResponse,
+)
 
 router = APIRouter(
     prefix="/api/users/me",
@@ -13,7 +20,7 @@ router = APIRouter(
 )
 
 
-# Favirites
+# Favorites
 
 @router.post(
     "/favorites/{movie_id}",
@@ -74,21 +81,34 @@ def remove_from_favorites(
 
 @router.get(
     "/favorites",
-    response_model=UserMovieListResponse,
+    response_model=LibraryMovieListResponse,
 )
-def get_favorites(
+async def get_favorites(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    query = db.query(UserMovie).filter(
-        UserMovie.user_id == current_user.id,
-        UserMovie.is_favorite.is_(True),
+    items = (
+        db.query(UserMovie)
+        .filter(
+            UserMovie.user_id == current_user.id,
+            UserMovie.is_favorite.is_(True),
+        )
+        .order_by(UserMovie.created_at.desc())
+        .all()
     )
 
-    items = query.order_by(UserMovie.created_at.desc()).all()
+    titles = await get_movie_titles(
+        [item.movie_id for item in items]
+    )
 
     return {
-        "items": items,
+        "items": [
+            {
+                "movie_id": item.movie_id,
+                "title": titles[item.movie_id],
+            }
+            for item in items
+        ],
         "total": len(items),
     }
 
@@ -154,21 +174,34 @@ def remove_from_watchlist(
 
 @router.get(
     "/watchlist",
-    response_model=UserMovieListResponse,
+    response_model=LibraryMovieListResponse,
 )
-def get_watchlist(
+async def get_watchlist(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    query = db.query(UserMovie).filter(
-        UserMovie.user_id == current_user.id,
-        UserMovie.in_watchlist.is_(True),
+    items = (
+        db.query(UserMovie)
+        .filter(
+            UserMovie.user_id == current_user.id,
+            UserMovie.in_watchlist.is_(True),
+        )
+        .order_by(UserMovie.created_at.desc())
+        .all()
     )
 
-    items = query.order_by(UserMovie.created_at.desc()).all()
+    titles = await get_movie_titles(
+        [item.movie_id for item in items]
+    )
 
     return {
-        "items": items,
+        "items": [
+            {
+                "movie_id": item.movie_id,
+                "title": titles[item.movie_id],
+            }
+            for item in items
+        ],
         "total": len(items),
     }
 

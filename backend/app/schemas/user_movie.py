@@ -23,3 +23,13 @@ class UserMovieResponse(BaseModel):
 class UserMovieListResponse(BaseModel):
     items: list[UserMovieResponse]
     total: int
+
+    
+class LibraryMovieResponse(BaseModel):
+    movie_id: int
+    title: str
+
+
+class LibraryMovieListResponse(BaseModel):
+    items: list[LibraryMovieResponse]
+    total: int
